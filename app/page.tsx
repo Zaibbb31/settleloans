@@ -6,11 +6,13 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Call02Icon, FavouriteIcon, StarIcon } from "@hugeicons/core-free-icons";
 import {
+  SOLID_ARROW_RIGHT_ICON,
   SOLID_BRIEFCASE_ICON,
   SOLID_PLAN_ICON,
   SOLID_SETTLE_ICON,
   SOLID_UNDERSTAND_ICON,
 } from "@/app/lib/solid-icons";
+import FaqSection from "@/app/components/FaqSection";
 
 const MIN_LOAN = 100_000;
 const MAX_LOAN = 1_000_000;
@@ -82,6 +84,43 @@ const ROLE_STEPS = [
   },
 ] as const;
 
+const BANK_GUIDES = [
+  {
+    name: "HDFC Bank",
+    logo: "/banks/hdfc.svg",
+    description: "Understand HDFC loan settlement options and the process.",
+  },
+  {
+    name: "State Bank of India",
+    logo: "/banks/sbi.svg",
+    description: "Learn about SBI loan settlement and available options.",
+  },
+  {
+    name: "ICICI Bank",
+    logo: "/banks/icici.svg",
+    description:
+      "Explore the loan settlement process and important considerations.",
+  },
+  {
+    name: "Axis Bank",
+    logo: "/banks/axis.svg",
+    description: "Understand your loan settlement options with Axis Bank.",
+  },
+] as const;
+
+const SETTLEMENT_DOCS = [
+  { title: "Settlement Offer" },
+  { title: "Waiver & Schedule" },
+  { title: "Direct Bank Pay" },
+  { title: "No-Dues Letter" },
+] as const;
+
+const DOCUMENT_CHECKS = [
+  "Verified loan settlement records",
+  "Actual lender-issued settlement letters",
+  "Documented loan closure and waiver proofs",
+] as const;
+
 function formatInr(amount: number) {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
@@ -131,11 +170,11 @@ export default function Home() {
       >
         <div className="mx-auto grid max-w-8xl grid-cols-1 items-center gap-6 px-4 sm:gap-8 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="lg:col-span-6 lg:pr-4">
-            <h1 className="max-w-xl text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-zinc-950 sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
+            <h1 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-zinc-950 sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
               What would you really pay to settle your loans?
             </h1>
 
-            <p className="mt-3 max-w-[500px] text-[14.5px] leading-relaxed text-zinc-600 sm:mt-5 sm:text-[17px]">
+            <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-zinc-600 sm:mt-5 sm:text-[17px] lg:max-w-2xl">
               Not the amount on your loan statement. The amount your lender may
               accept. Explore your settlement options with expert guidance.
             </p>
@@ -157,7 +196,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-7 rounded-2xl bg-[#F7F8FA] px-4 py-3.5 sm:mt-10 sm:inline-block sm:px-5 sm:py-4">
+            <div className="mt-7 rounded-2xl bg-[#FAFAFA] px-4 py-3.5 sm:mt-10 sm:inline-block sm:px-5 sm:py-4">
               <p className="text-[12px] font-medium text-zinc-500">
                 Trusted settlement support
               </p>
@@ -193,7 +232,7 @@ export default function Home() {
           </div>
 
           <div className="relative hidden lg:col-span-6 lg:block lg:pl-6">
-            <div className="relative mx-auto w-full max-w-[500px]">
+            <div className="relative mx-auto w-full max-w-[520px] xl:max-w-[550px]">
               <div className="relative aspect-[10/11] w-full overflow-hidden rounded-[28px] bg-[#78AEFF]">
                 <Image
                   src="/hero iamge.png"
@@ -206,7 +245,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="flex flex-col justify-between rounded-2xl bg-[#F7F8FA] p-4 lg:absolute lg:bottom-[15%] lg:-left-12 lg:w-[205px]">
+              <div className="flex flex-col justify-between rounded-2xl bg-[#FAFAFA] p-4 lg:absolute lg:bottom-[15%] lg:-left-12 lg:w-[205px]">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[11.5px] font-medium text-zinc-500">
@@ -234,7 +273,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-2xl bg-[#F7F8FA] px-4 py-4 lg:absolute lg:bottom-[6%] lg:-right-6 lg:min-w-[230px]">
+              <div className="flex flex-col justify-between rounded-2xl bg-[#FAFAFA] px-4 py-4 lg:absolute lg:bottom-[6%] lg:-right-6 lg:min-w-[230px]">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1F5EFF] text-white">
                     <HugeiconsIcon
@@ -278,7 +317,7 @@ export default function Home() {
         </div>
 
         <div className="mx-auto mt-5 max-w-8xl px-4 sm:mt-8 sm:px-6 lg:mt-14 lg:px-8">
-          <div className="rounded-2xl bg-[#F7F8FA] p-4 sm:p-6 lg:p-7">
+          <div className="rounded-2xl bg-[#FAFAFA] p-4 sm:p-6 lg:p-7">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:items-center md:gap-8">
               {loanFields.map((field) => {
                 const progress =
@@ -439,7 +478,7 @@ export default function Home() {
                     key={item.step}
                     onMouseEnter={() => setActiveStep(index)}
                     onClick={() => setActiveStep(index)}
-                    className="cursor-pointer rounded-2xl bg-[#F7F8FA] p-6 transition-colors duration-300 sm:p-8"
+                    className="cursor-pointer rounded-2xl bg-[#FAFAFA] p-6 transition-colors duration-300 sm:p-8"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span
@@ -526,7 +565,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 hidden rounded-3xl bg-[#F7F8FA] p-2.5 md:block lg:mt-12 lg:p-3">
+          <div className="mt-10 hidden rounded-3xl bg-[#FAFAFA] p-2.5 md:block lg:mt-12 lg:p-3">
             <table className="roles-table w-full text-left">
               <thead>
                 <tr>
@@ -556,17 +595,17 @@ export default function Home() {
                   <tr key={row.num} className="group">
                     <th
                       scope="row"
-                      className="px-6 py-4 text-[15px] font-semibold text-zinc-950 transition-colors duration-200 group-first:rounded-tl-2xl group-last:rounded-bl-2xl group-odd:bg-white group-even:bg-[#F7F8FA] group-hover:bg-[#EEF3FF] lg:px-8 lg:py-5"
+                      className="px-6 py-4 text-[15px] font-semibold text-zinc-950 transition-colors duration-200 group-first:rounded-tl-2xl group-last:rounded-bl-2xl group-odd:bg-white group-even:bg-[#FAFAFA] group-hover:bg-[#F4F4F5] lg:px-8 lg:py-5"
                     >
                       <span className="text-[#1F5EFF] tabular-nums">
                         {row.num}.
                       </span>{" "}
                       {row.step}
                     </th>
-                    <td className="px-6 py-4 text-[15px] text-zinc-600 transition-colors duration-200 group-odd:bg-white group-even:bg-[#F7F8FA] group-hover:bg-[#EEF3FF] lg:px-8 lg:py-5">
+                    <td className="px-6 py-4 text-[15px] text-zinc-600 transition-colors duration-200 group-odd:bg-white group-even:bg-[#FAFAFA] group-hover:bg-[#F4F4F5] lg:px-8 lg:py-5">
                       {row.yourRole}
                     </td>
-                    <td className="px-6 py-4 text-[15px] font-medium text-zinc-950 transition-colors duration-200 group-first:rounded-tr-2xl group-last:rounded-br-2xl group-odd:bg-white group-even:bg-[#F7F8FA] group-hover:bg-[#EEF3FF] lg:px-8 lg:py-5">
+                    <td className="px-6 py-4 text-[15px] font-medium text-zinc-950 transition-colors duration-200 group-first:rounded-tr-2xl group-last:rounded-br-2xl group-odd:bg-white group-even:bg-[#FAFAFA] group-hover:bg-[#F4F4F5] lg:px-8 lg:py-5">
                       <span className="inline-flex items-start gap-2.5">
                         <HugeiconsIcon
                           icon={SOLID_SETTLE_ICON}
@@ -583,7 +622,7 @@ export default function Home() {
             </table>
           </div>
 
-          <div className="mt-6 rounded-2xl bg-[#F7F8FA] p-1.5 md:hidden">
+          <div className="mt-6 rounded-2xl bg-[#FAFAFA] p-1.5 md:hidden">
             <div className="grid grid-cols-2 gap-4 px-3 pt-1.5 pb-2">
               <p className="text-[11px] font-semibold tracking-[0.06em] text-zinc-500 uppercase">
                 Your role
@@ -603,7 +642,7 @@ export default function Home() {
               {ROLE_STEPS.map((row) => (
                 <div
                   key={row.num}
-                  className="rounded-xl px-3 py-2.5 odd:bg-white even:bg-[#F7F8FA]"
+                  className="rounded-xl px-3 py-2.5 odd:bg-white even:bg-[#FAFAFA]"
                 >
                   <p className="text-[12px] font-semibold text-zinc-950">
                     <span className="text-[#1F5EFF] tabular-nums">
@@ -626,6 +665,158 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section
+        id="documents"
+        className="bg-[#1F5EFF] py-14 text-white sm:py-16 lg:py-24"
+      >
+        <div className="mx-auto grid max-w-8xl grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <h2 className="text-[26px] font-semibold leading-[1.14] tracking-[-0.025em] text-white sm:text-4xl lg:text-[40px]">
+              Real Settlements. Real Paperwork. Real Relief.
+            </h2>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-white/90 sm:text-[16px]">
+              Don&apos;t just take our word for it. Explore actual settlement
+              documents and closure letters that demonstrate how we&apos;ve
+              helped borrowers resolve their outstanding loans.
+            </p>
+
+            <ul className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
+              {DOCUMENT_CHECKS.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-[13.5px] leading-snug text-white/95 sm:text-[14.5px]"
+                >
+                  <HugeiconsIcon
+                    icon={SOLID_SETTLE_ICON}
+                    size={16}
+                    className="mt-0.5 shrink-0 text-white"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="min-w-0 lg:col-span-7">
+            <div className="doc-carousel-mask overflow-hidden">
+              <div className="doc-carousel-track flex w-max">
+                {[false, true].map((isDuplicate, groupIndex) => (
+                  <div
+                    key={groupIndex}
+                    aria-hidden={isDuplicate || undefined}
+                    className="flex shrink-0 gap-3.5 pr-3.5 sm:gap-5 sm:pr-5"
+                  >
+                    {SETTLEMENT_DOCS.map((doc) => (
+                      <div
+                        key={`${groupIndex}-${doc.title}`}
+                        className="w-[152px] shrink-0 sm:w-[188px] lg:w-[208px]"
+                      >
+                        <div className="overflow-hidden rounded-xl bg-white">
+                          <Image
+                            src="/A4.png"
+                            alt={isDuplicate ? "" : `${doc.title} document`}
+                            width={1055}
+                            height={1491}
+                            sizes="(min-width: 1024px) 208px, (min-width: 640px) 188px, 152px"
+                            className="h-auto w-full object-cover"
+                          />
+                        </div>
+                        <p className="mt-2.5 text-[12px] font-medium text-white/90 sm:text-[13px]">
+                          {doc.title}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="banks"
+        className="bg-white py-14 sm:py-16 lg:py-24"
+      >
+        <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-zinc-950 sm:text-4xl lg:text-[42px]">
+              Every bank is different. Know your settlement options.
+            </h2>
+            <p className="mt-2.5 text-[14.5px] leading-relaxed text-zinc-600 sm:mt-3 sm:text-[16.5px]">
+              Different lenders have different settlement processes and
+              policies. Explore our bank-wise guides to understand what to
+              expect and how to approach your loan settlement.
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:mt-12 lg:grid-cols-3 lg:gap-5">
+            {BANK_GUIDES.map((bank) => (
+              <Link
+                key={bank.name}
+                href="#contact"
+                className="flex flex-col justify-between rounded-2xl bg-[#FAFAFA] p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5EFF] sm:p-6 lg:p-7"
+              >
+                <div>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1.5 sm:h-11 sm:w-11 sm:p-2">
+                    <Image
+                      src={bank.logo}
+                      alt={`${bank.name} logo`}
+                      width={32}
+                      height={32}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+
+                  <h3 className="mt-3 text-[14px] leading-snug font-semibold tracking-[-0.015em] text-zinc-950 sm:mt-6 sm:text-[18px]">
+                    {bank.name}
+                  </h3>
+                  <p className="mt-1 text-[12px] leading-[1.4] text-zinc-600 sm:mt-2 sm:text-[14px] sm:leading-relaxed">
+                    {bank.description}
+                  </p>
+                </div>
+
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#1F5EFF] sm:mt-6 sm:text-[13.5px]">
+                  <span>Explore Guide</span>
+                  <HugeiconsIcon
+                    icon={SOLID_ARROW_RIGHT_ICON}
+                    size={14}
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
+
+            <div className="col-span-2 flex flex-col justify-between gap-4 rounded-2xl bg-[#FAFAFA] p-4 sm:flex-row sm:items-center sm:p-6 lg:col-span-2 lg:p-7">
+              <div className="max-w-md">
+                <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-zinc-950 sm:text-[18px]">
+                  Banking with another lender?
+                </h3>
+                <p className="mt-1 text-[13px] leading-[1.45] text-zinc-600 sm:mt-1.5 sm:text-[14px]">
+                  See settlement guides and lender policies across all major
+                  banks.
+                </p>
+              </div>
+
+              <Link
+                href="#contact"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#1F5EFF] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[#174CE0] active:bg-[#1342C7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5EFF] sm:h-11 sm:text-[14px]"
+              >
+                <span>Explore All Bank Guides</span>
+                <HugeiconsIcon
+                  icon={SOLID_ARROW_RIGHT_ICON}
+                  size={15}
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection />
     </main>
   );
 }

@@ -90,3 +90,19 @@ export const SOLID_SETTLE_ICON: IconSvgElement = [
     },
   ],
 ];
+
+export const SOLID_ARROW_RIGHT_ICON: IconSvgElement = [
+  [
+    "path",
+    {
+      d: "M4 11H16.59L11.29 5.71A1 1 0 0 1 12.71 4.29L19.71 11.29A1 1 0 0 1 19.71 12.71L12.71 19.71A1 1 0 0 1 11.29 18.29L16.59 13H4A1 1 0 0 1 4 11Z",
+      fill: "currentColor",
+      key: "0",
+    },
+  ],
+];
+
+export const SOLID_PLUS_ICON: IconSvgElement = [
+  ["rect", { x: 11, y: 5, width: 2, height: 14, rx: 1, fill: "currentColor", key: "0" }],
+  ["rect", { x: 5, y: 11, width: 14, height: 2, rx: 1, fill: "currentColor", key: "1" }],
+];

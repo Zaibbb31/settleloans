@@ -73,7 +73,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white">
       {!isPromoDismissed && (
-        <div className="bg-[#F7F8FA] text-zinc-900">
+        <div className="bg-[#FAFAFA] text-zinc-900">
           <div className="mx-auto flex min-h-10 max-w-8xl items-center justify-center gap-2.5 px-4 py-2 text-center sm:px-6 lg:px-8">
             <HugeiconsIcon
               icon={Megaphone01Icon}
@@ -109,9 +109,9 @@ export default function Navbar() {
 
       <nav
         aria-label="Main navigation"
-        className="bg-white"
+        className="relative bg-white"
       >
-        <div className="mx-auto flex h-[72px] max-w-8xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-[72px] max-w-8xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="SettleLoans home"
@@ -128,7 +128,7 @@ export default function Navbar() {
             />
           </Link>
 
-          <ul className="hidden items-center gap-8 md:flex lg:gap-10">
+          <ul className="hidden items-center gap-8 md:absolute md:left-1/2 md:flex md:-translate-x-1/2 lg:gap-10">
             {NAV_LINKS.map((item) => (
               <li key={item.label}>
                 <Link
@@ -150,7 +150,7 @@ export default function Navbar() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav-menu"
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-[#F7F8FA] text-zinc-700 transition-colors hover:bg-[#ECEEF2] hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5EFF] md:hidden"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-[#FAFAFA] text-zinc-700 transition-colors hover:bg-[#F0F0F0] hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F5EFF] md:hidden"
             >
               <HugeiconsIcon
                 icon={isMobileMenuOpen ? SOLID_CLOSE_ICON : SOLID_MENU_ICON}
@@ -164,7 +164,7 @@ export default function Navbar() {
         {isMobileMenuOpen && (
           <div
             id="mobile-nav-menu"
-            className="bg-[#F7F8FA] px-4 pb-5 pt-3 md:hidden sm:px-6"
+            className="absolute top-full left-0 right-0 z-50 w-full bg-[#FAFAFA] px-4 pb-6 pt-3 md:hidden sm:px-6"
           >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
@@ -172,7 +172,7 @@ export default function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2.5 text-[15px] font-normal text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-[#1F5EFF]"
+                    className="block rounded-lg px-3 py-2.5 text-[15px] font-normal text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#1F5EFF]"
                   >
                     {item.label}
                   </Link>
