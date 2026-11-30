@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-inter), sans-serif;
+  --font-mono: var(--font-inter), sans-serif;
+  --container-8xl: 88rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+}
+
+@keyframes promo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.promo-enter {
+  animation: promo-enter 260ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-enter {
+    animation: none;
+  }
+}
+
+.loan-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.loan-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #1f5eff;
+  border: 0;
+  transition: transform 120ms ease;
+}
+
+.loan-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.loan-slider:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgba(31, 94, 255, 0.24);
+  outline-offset: 2px;
+}
+
+.loan-slider::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #1f5eff;
+  border: 0;
+  transition: transform 120ms ease;
+}
+
+.loan-slider::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+.loan-slider:focus-visible::-moz-range-thumb {
+  outline: 3px solid rgba(31, 94, 255, 0.24);
+  outline-offset: 2px;
+}
+
+.roles-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
